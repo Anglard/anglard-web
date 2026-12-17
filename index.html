@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorge Anglard Consultor</title>
+<meta name="description" content="Modelos financieros para infraestructura carretera, esquemas APP y PPD, y solicitudes ante FONADIN. Consultoría financiera independiente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1e2124,#eceae6);--mute:light-dark(#5f6368,#a3a6aa);
+--line:light-dark(#dcdcdc,#2d3135);--soft:light-dark(#f4f4f2,#1b1e21);
+--dark:#1e2124;--onDark:#f2f1ee;--acc:light-dark(#2f5bd3,#7d9cf0);--accDark:#7d9cf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.lead{font-size:19px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:var(--onDark);border-bottom:1px solid #2d3135}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Noto Serif",serif;font-size:17px;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:24px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.navcta{border:1px solid var(--onDark);padding:8px 14px;border-radius:3px}
+@media(max-width:760px){nav a:not(.navcta){display:none}}
+
+/* hero */
+.hero{background:var(--dark);color:var(--onDark);padding:clamp(40px,6vw,80px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{color:#c3c5c8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:3px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:var(--accDark);color:#0f1722}
+.btn.sec{border-color:#6b6f74;color:var(--onDark)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.art{align-self:end}
+.art svg{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #34383c;margin-top:40px}
+.facts div{padding:20px 0;font-size:15px;color:#c3c5c8}
+.facts b{display:block;font-family:"Noto Serif",serif;font-size:20px;color:var(--onDark);font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{padding:12px 0;border-bottom:1px solid #34383c}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.svc article{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
+.svc article:nth-child(even){padding-left:32px;border-left:1px solid var(--line);padding-right:0}
+.svc p{color:var(--mute);font-size:16px}
+.svc ul{margin:0;padding-left:1.1em;font-size:15px}
+@media(max-width:760px){.svc{grid-template-columns:1fr}.svc article,.svc article:nth-child(even){padding:28px 0;border-left:0}}
+
+/* method */
+.method{background:var(--soft)}
+.quote{font-family:"Noto Serif",serif;font-size:clamp(24px,3vw,34px);line-height:1.25;max-width:30ch;margin:0 0 48px}
+.quote span{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.steps div{padding:24px 28px 8px 0;border-top:3px solid var(--ink)}
+.steps div+div{padding-left:28px}
+.steps small{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.steps p{font-size:16px;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps div+div{padding-left:0}}
+
+/* about + pubs */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pubs li{padding:18px 0;border-bottom:1px solid var(--line)}
+.pubs b{font-family:"Noto Serif",serif;font-weight:600;font-size:18px;display:block}
+.pubs span{font-size:14px;color:var(--mute)}
+.pending{border:1px dashed var(--line);padding:2px 8px;border-radius:3px;font-size:13px;color:var(--mute)}
+
+/* contact */
+.contact{background:var(--dark);color:var(--onDark)}
+.contact .two{align-items:start}
+.contact p{color:#c3c5c8}
+.direct{margin-top:28px;font-size:16px;line-height:2}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:#c3c5c8}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--onDark);background:#2a2e32;border:1px solid #3e4348;border-radius:3px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:20px;min-height:20px;margin-top:3px}
+.ok{display:none;padding:16px;border-left:3px solid var(--accDark);background:#2a2e32;color:var(--onDark)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+footer{background:#16181a;color:#9a9da1;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Jorge Anglard Consultor, inicio">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 76 L42 22 L64 66 H90"/><path d="M90 66 A26 26 0 1 1 78 40"/></svg>
+      Jorge Anglard
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a><a href="#enfoque">Enfoque</a><a href="#publicaciones">Publicaciones</a><a class="navcta" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Modelos financieros de infraestructura que resisten la revisión.</h1>
+      <p class="lead">Construyo y reviso modelos financieros para proyectos carreteros, esquemas APP y PPD, y solicitudes de apoyo ante FONADIN. Primero un número que se pueda defender frente al revisor; después, la presentación.</p>
+      <div class="btns"><a class="btn pri" href="#contacto">Agendar una conversación</a><a class="btn sec" href="#servicios">Ver servicios</a></div>
+    </div>
+    <div class="art" aria-label="Ilustración: perfil de flujos de un proyecto carretero, con inversión negativa en construcción y flujos positivos en operación">
+      <svg viewBox="0 0 560 380" role="img">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset="1" stop-color="#1e2124"/></linearGradient></defs>
+        <rect width="560" height="380" fill="url(#sky)"/>
+        <!-- horizon hills -->
+        <path d="M0 250 C90 220 160 236 240 222 S420 200 560 226 V380 H0Z" fill="#262a2e"/>
+        <!-- road in perspective -->
+        <path d="M250 232 L310 232 L520 380 L40 380Z" fill="#33383d"/>
+        <path d="M280 236 L280 250 M280 262 L280 284 M280 300 L280 334 M280 352 L280 380" stroke="#f2f1ee" stroke-width="3" opacity=".7"/>
+        <path d="M250 232 L40 380 M310 232 L520 380" stroke="#6b7076" stroke-width="2"/>
+        <!-- axis -->
+        <line x1="40" y1="150" x2="530" y2="150" stroke="#6b7076" stroke-width="1.5"/>
+        <!-- bars: construction (down) then operation (up) -->
+        <g id="bars"></g>
+        <text x="44" y="28" fill="#c3c5c8" font-family="Inter,sans-serif" font-size="13">Flujo del proyecto por año</text>
+        <text x="58" y="222" fill="#c3c5c8" font-family="Inter,sans-serif" font-size="12">Construcción</text>
+        <text x="250" y="28" fill="#c3c5c8" font-family="Inter,sans-serif" font-size="12" id="lblop">Operación y mantenimiento</text>
+        <text x="458" y="172" fill="#7d9cf0" font-family="Inter,sans-serif" font-size="12">Fin de plazo</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>Carreteras</b>Tramos, engrapados y libramientos</div>
+      <div><b>APP y PPD</b>Estructura, plazos y pagos por disponibilidad</div>
+      <div><b>FONADIN</b>Evaluación económica y financiera</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Servicios</h2>
+    <p class="lead">Encargos acotados, con entregables verificables y precio por alcance.</p>
+    <div class="svc">
+      <article>
+        <h3>Modelos financieros carreteros</h3>
+        <p>Modelo en Excel de la concesión o del contrato, desde aforo y tarifas hasta flujo al inversionista y servicio de deuda.</p>
+        <ul><li>Supuestos trazables a su fuente</li><li>Escenarios y sensibilidades</li><li>Bitácora de versiones y manual de uso</li></ul>
+      </article>
+      <article>
+        <h3>Revisión y dictamen de modelos</h3>
+        <p>Evaluación de un modelo existente antes de presentarlo: qué aguanta una revisión técnica y qué no, y en qué orden corregirlo.</p>
+        <ul><li>Auditoría de fórmulas y consistencia</li><li>Hallazgos priorizados por riesgo</li><li>Recomendaciones accionables</li></ul>
+      </article>
+      <article>
+        <h3>Estructuración APP y PPD</h3>
+        <p>Análisis de plazo, pagos por disponibilidad y reparto de riesgos para esquemas de asociación público-privada y proyectos de prestación de servicios.</p>
+        <ul><li>VPN y valor por dinero</li><li>Plazo óptimo del contrato</li><li>Documentos de viabilidad económica y financiera</li></ul>
+      </article>
+      <article>
+        <h3>Finanzas para empresas</h3>
+        <p>Para empresas y despachos que necesitan ordenar un proceso financiero, preparar una solicitud o tomar una decisión con números claros.</p>
+        <ul><li>Diagnóstico del proceso</li><li>Modelo de decisión</li><li>Implementación por fases</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="enfoque">
+  <div class="wrap">
+    <p class="quote">La meta no es un modelo vistoso. La meta es <span>un modelo que se pueda defender</span> frente a quien lo revisa.</p>
+    <div class="steps">
+      <div><small>Primero</small><h3>Diagnóstico</h3><p>Entender qué decisión depende del modelo, quién lo va a revisar y con qué criterios.</p></div>
+      <div><small>Después</small><h3>Modelo</h3><p>Construir o corregir con supuestos documentados, fuentes citadas y escenarios que respondan las preguntas del revisor.</p></div>
+      <div><small>Finalmente</small><h3>Respaldo</h3><p>Entregar el modelo con su bitácora, sus fuentes y un manual, para que el número sobreviva a la siguiente reunión.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="publicaciones">
+  <div class="wrap two">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy Jorge Arturo Anglard Martínez Cervantes, consultor financiero independiente. Trabajo en modelación financiera de infraestructura carretera y en esquemas de participación público-privada.</p>
+      <p>Escribo para el IMEF sobre finanzas e infraestructura.</p>
+      <p class="note"><span class="pending">Por completar</span> Formación, trayectoria y proyectos que se puedan mencionar públicamente.</p>
+    </div>
+    <div>
+      <h2>Publicaciones</h2>
+      <ul class="pubs">
+        <li><b>Artículos en IMEF</b><span class="pending">Por completar: títulos, fechas y ligas</span></li>
+        <li><b>Notas y análisis</b><span>Espacio para publicar análisis propios y versiones de artículos</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap two">
+    <div>
+      <h2>Hablemos de su proyecto</h2>
+      <p>Cuénteme qué decisión tiene enfrente y para cuándo. Respondo con una propuesta de siguiente paso: una sesión de 30 minutos para entender el alcance.</p>
+      <div class="direct">
+        Correo: <a href="mailto:jorge@anglard.com">jorge@anglard.com</a><br>
+        WhatsApp: <a href="https://wa.me/525510135859">55 1013 5859</a> (solo mensajes)<br>
+        LinkedIn: <a href="https://www.linkedin.com/in/anglard-cervantes">linkedin.com/in/anglard-cervantes</a><br>
+        Ciudad: <span class="pending">por definir</span>
+      </div>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <label>Nombre<input id="nombre" name="nombre" autocomplete="name" required></label>
+        <label>Organización<input id="org" name="org" autocomplete="organization"></label>
+        <label>Correo<input id="correo" name="correo" type="email" autocomplete="email" required></label>
+        <label>Teléfono (opcional)<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+        <label class="full">Tipo de proyecto
+          <select id="tipo" name="tipo">
+            <option>Modelo financiero carretero</option>
+            <option>Revisión o dictamen de un modelo</option>
+            <option>Estructuración APP / PPD</option>
+            <option>Finanzas para empresa o despacho</option>
+            <option>Otro</option>
+          </select></label>
+        <label class="full">¿Qué necesita resolver?<textarea id="msg" name="msg" required></textarea></label>
+        <label class="full chk"><input id="aviso" name="aviso" type="checkbox" required> <span>Acepto que mis datos se usen solo para responder esta solicitud, conforme al <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</span></label>
+        <div class="full"><button class="btn pri" type="submit">Enviar solicitud</button></div>
+        <p class="full ok" id="ok" role="status"></p>
+        <p class="full note" style="color:#9a9da1">Prototipo: el formulario aún no envía. Se conecta al publicar el sitio.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Jorge Anglard Consultor</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
+</footer>
+
+<script>
+{
+  const g=document.getElementById('bars');
+  // illustrative profile: 3 years construction (negative), 15 years operation (positive, rising)
+  const v=[-34,-58,-40,...Array.from({length:15},(_,i)=>14+i*3.2)];
+  const x0=48,w=480/v.length;
+  g.innerHTML=v.map((y,i)=>{const h=Math.abs(y),top=y<0?150:150-h;
+    return `<rect x="${(x0+i*w+3).toFixed(1)}" y="${top.toFixed(1)}" width="${(w-6).toFixed(1)}" height="${h.toFixed(1)}" fill="${y<0?'#8a8f95':'#7d9cf0'}"/>`}).join('')
+   +`<line x1="${x0+v.length*w}" y1="40" x2="${x0+v.length*w}" y2="160" stroke="#7d9cf0" stroke-dasharray="4 4"/>`;
+
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return}
+    const n=document.getElementById('nombre').value.trim();
+    ok.textContent=`Gracias, ${n}. En el sitio publicado este mensaje confirmará el envío; en este prototipo no se envió nada.`;
+    ok.style.display='block';f.reset();
+  });
+}
+</script>
+</body>
+</html>
